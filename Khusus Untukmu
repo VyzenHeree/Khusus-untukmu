@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>khusus untukmu!</title>
+<style>
+    @keyframes bgMove {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+    @keyframes fadeUp {
+        0% {opacity: 0; transform: translateY(20px);}
+        100% {opacity: 1; transform: translateY(0);}
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(270deg, #0f2027, #203a43, #2c5364);
+        background-size: 600% 600%;
+        animation: bgMove 25s ease infinite;
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        overflow: hidden;
+    }
+
+    .page {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        opacity: 0;
+        transition: opacity 0.9s ease;
+        text-align: center;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .active {
+        opacity: 1;
+        z-index: 1;
+        animation: fadeUp 1.2s ease forwards;
+    }
+
+    h1 {
+        font-size: 22px;
+        font-weight: normal;
+        margin-bottom: 30px;
+        text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    .btn-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+    }
+
+    button {
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin: 5px;
+        color: white;
+        font-weight: bold;
+        box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .yes {
+        background: #27ae60;
+        box-shadow: 0 0 15px rgba(39,174,96,0.8);
+    }
+    .yes:hover {
+        background: #2ecc71;
+        box-shadow: 0 0 20px rgba(39,174,96,1);
+    }
+
+    .no {
+        background: #e74c3c;
+        box-shadow: 0 0 15px rgba(231,76,60,0.8);
+        position: relative;
+    }
+    .no:hover {
+        background: #ff5e4d;
+        box-shadow: 0 0 20px rgba(231,76,60,1);
+    }
+
+    .next {
+        background: #3498db;
+        box-shadow: 0 0 15px rgba(52,152,219,0.8);
+    }
+    .next:hover {
+        background: #5dade2;
+        box-shadow: 0 0 20px rgba(52,152,219,1);
+    }
+</style>
+</head>
+<body>
+
+<!-- Halaman -->
+<div id="page1" class="page active"><h1>ee, aku ada hal penting dan mau ngomong ke kamu… tapi janji jangan ketawa dulu.</h1><button class="next" onclick="nextPage()">lanjut</button></div>
+<div id="page2" class="page"><h1>sumpah, aku udah mikir lama… sampai otak rasanya muter".</h1><button class="next" onclick="nextPage()">lanjut</button></div>
+<div id="page3" class="page"><h1>baca dulu sampai habis ya, ini serius.</h1><button class="next" onclick="nextPage()">lanjut</button></div>
+<div id="page4" class="page"><h1>jawaban kamu nanti bakal bikin hari aku cerah banget sih.</h1><button class="next" onclick="nextPage()">lanjut</button></div>
+<div id="page5" class="page">
+    <h1>jadi gini… kamu mau engga… jadi pasanganku?</h1>
+    <div class="btn-container">
+        <button class="yes" onclick="nextPage()">iya,mau</button>
+        <button class="no" id="noBtn">gamau</button>
+    </div>
+</div>
+<div id="page6" class="page"><h1>Mantap! berarti resmi nih kita barengan, hehe.</h1><button class="next" onclick="nextPage()">iyaa,hehe</button></div>
+<div id="page7" class="page"><h1>ehh… btw ini cuma simulasi interaktif kok, jadi yah jangan dianggap serius ya 😊</h1><button class="next" onclick="nextPage()">oke</button></div>
+<div id="page8" class="page"><h1>Maaf ya aku giniin kamu… makasi udah mau jawab sampai akhir 😊</h1></div>
+
+<script>
+    let currentPage = 1;
+    function nextPage() {
+        document.getElementById(`page${currentPage}`).classList.remove('active');
+        currentPage++;
+        if (document.getElementById(`page${currentPage}`)) {
+            document.getElementById(`page${currentPage}`).classList.add('active');
+        }
+    }
+
+    // Tombol "Tidak" kabur terus kalau dikejar
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    function moveNoButton() {
+        let x = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth - 20));
+        let y = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight - 20));
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+</script>
+
+</body>
+</html>
